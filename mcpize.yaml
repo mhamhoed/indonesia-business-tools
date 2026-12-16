@@ -1,0 +1,59 @@
+# MCPize deployment config — Indonesia Business Tools
+# Docs checked 2026-12-15: https://mcpize.com/faq ,
+# https://mcpize.com/docs/monetization , https://mcpize.com/developers/publish-mcp-server
+version: 1
+name: indonesia-business-tools
+description: >
+  Indonesian business utilities for AI agents: terbilang (number to
+  Indonesian words), rupiah formatting/parsing, PPN (VAT) calculator,
+  Indonesian phone normalization with wa.me links, NIK/NPWP format
+  validation, and working-day calculations. Deterministic, no external
+  APIs, no data storage.
+runtime: python
+entry: server.py
+build:
+  install: "true"   # zero dependencies — nothing to install
+startCommand:
+  type: stdio       # MCPize bridges STDIO servers to HTTP automatically
+  command: python server.py
+
+# --- Monetization -----------------------------------------------------------
+# Subscription pricing is set in the MCPize dashboard (Payments tab), not
+# here. Suggested: Free tier + Pro $5/month (platform minimum).
+#
+# Pay-per-call (x402, USDC on Base) pricing lives in this file.
+# BEFORE DEPLOYING: replace recipient with the owner's Base wallet address
+# (EIP-55 checksummed). Start on base-sepolia to test, then switch to base.
+# NOTE: keep this block commented out until the recipient is filled in,
+# otherwise the listing would point payments at a placeholder.
+#
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xe8db12cb4a62ee52827eba7e554b17941adaceae"
+  asset: usdc
+  tools:
+    - name: terbilang
+      price: "0.01"
+      description: Number to Indonesian words
+    - name: format_rupiah
+      price: "0.01"
+      description: Format amount as rupiah
+    - name: parse_rupiah
+      price: "0.01"
+      description: Parse rupiah string to number
+    - name: ppn_calculate
+      price: "0.01"
+      description: Indonesian PPN (VAT) calculator
+    - name: normalize_phone_id
+      price: "0.01"
+      description: Normalize Indonesian mobile number + wa.me link
+    - name: validate_nik_structure
+      price: "0.02"
+      description: NIK structural validation (format only)
+    - name: validate_npwp_format
+      price: "0.01"
+      description: NPWP format validation
+    - name: working_days_id
+      price: "0.01"
+      description: Indonesian working-day count/shift
